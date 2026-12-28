@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+dataset/
+smoke-data/
+*.zip
+preview.png
+route.svg
