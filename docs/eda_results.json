@@ -1,0 +1,554 @@
+{
+  "dataset_version": "parkpilot-ml-v1",
+  "seed": 78103,
+  "manifest_sha256": "9cf07d0bf56f45ca7c92723c245df3adc6832151762a6ab85a41dd70baa5b56f",
+  "frames_per_layout": 12,
+  "splits": {
+    "train": {
+      "layouts": 700,
+      "images": 8400,
+      "images_per_layout": 12,
+      "class_pixels": {
+        "background": {
+          "pixels": 530289229,
+          "pixel_fraction": 0.92619821,
+          "per_image_fraction": {
+            "min": 0.86771,
+            "mean": 0.9262,
+            "median": 0.9281,
+            "p90": 0.94935,
+            "max": 0.96944
+          }
+        },
+        "car": {
+          "pixels": 3179993,
+          "pixel_fraction": 0.00555415,
+          "per_image_fraction": {
+            "min": 0.00462,
+            "mean": 0.00555,
+            "median": 0.00555,
+            "p90": 0.00594,
+            "max": 0.0066
+          }
+        },
+        "obstacle": {
+          "pixels": 30406274,
+          "pixel_fraction": 0.05310731,
+          "per_image_fraction": {
+            "min": 0.01516,
+            "mean": 0.05311,
+            "median": 0.05103,
+            "p90": 0.07793,
+            "max": 0.1093
+          }
+        },
+        "parking_zone": {
+          "pixels": 8668504,
+          "pixel_fraction": 0.01514033,
+          "per_image_fraction": {
+            "min": 0.00915,
+            "mean": 0.01514,
+            "median": 0.01593,
+            "p90": 0.01727,
+            "max": 0.0191
+          }
+        }
+      },
+      "obstacles_per_layout": {
+        "min": 3.0,
+        "mean": 4.46143,
+        "median": 4.0,
+        "p90": 6.0,
+        "max": 6.0
+      },
+      "obstacle_world_area_fraction": {
+        "min": 0.01862,
+        "mean": 0.06233,
+        "median": 0.05991,
+        "p90": 0.09115,
+        "max": 0.12203
+      },
+      "start_to_goal_distance_cm": {
+        "min": 70.0928,
+        "mean": 123.80711,
+        "median": 115.97837,
+        "p90": 182.08432,
+        "max": 246.00813
+      },
+      "absolute_camera_yaw_degrees": {
+        "min": 0.0009,
+        "mean": 1.49593,
+        "median": 1.49465,
+        "p90": 2.68106,
+        "max": 2.99986
+      },
+      "absolute_camera_tilt": {
+        "min": 0.0,
+        "mean": 0.02262,
+        "median": 0.02266,
+        "p90": 0.04052,
+        "max": 0.045
+      },
+      "expert": {
+        "status": {
+          "success": 683,
+          "no_path": 17
+        },
+        "success_rate": 0.975714,
+        "transitions": 25634,
+        "transitions_per_success": {
+          "min": 17.0,
+          "mean": 37.53148,
+          "median": 35.0,
+          "p90": 54.0,
+          "max": 91.0
+        },
+        "path_length_cm_per_success": {
+          "min": 70.214,
+          "mean": 134.12467,
+          "median": 122.5887,
+          "p90": 209.32952,
+          "max": 347.8656
+        },
+        "duration_seconds_per_success": {
+          "min": 2.39725,
+          "mean": 5.64069,
+          "median": 5.29551,
+          "p90": 8.21578,
+          "max": 13.78704
+        },
+        "transition_dt_seconds": {
+          "min": 0.00058,
+          "mean": 0.15029,
+          "median": 0.15386,
+          "p90": 0.15907,
+          "max": 0.16
+        },
+        "action_counts": {
+          "forward": 16521,
+          "pivot_left": 4191,
+          "pivot_right": 4239,
+          "stop": 683
+        },
+        "action_seconds": {
+          "forward": 2544.64313,
+          "pivot_left": 595.43429,
+          "pivot_right": 603.23429,
+          "stop": 109.28
+        }
+      }
+    },
+    "val": {
+      "layouts": 150,
+      "images": 1800,
+      "images_per_layout": 12,
+      "class_pixels": {
+        "background": {
+          "pixels": 113418381,
+          "pixel_fraction": 0.92444559,
+          "per_image_fraction": {
+            "min": 0.85679,
+            "mean": 0.92445,
+            "median": 0.9265,
+            "p90": 0.94832,
+            "max": 0.96995
+          }
+        },
+        "car": {
+          "pixels": 681730,
+          "pixel_fraction": 0.00555662,
+          "per_image_fraction": {
+            "min": 0.00475,
+            "mean": 0.00556,
+            "median": 0.00555,
+            "p90": 0.00594,
+            "max": 0.0065
+          }
+        },
+        "obstacle": {
+          "pixels": 6731544,
+          "pixel_fraction": 0.05486718,
+          "per_image_fraction": {
+            "min": 0.01394,
+            "mean": 0.05487,
+            "median": 0.0529,
+            "p90": 0.08209,
+            "max": 0.11959
+          }
+        },
+        "parking_zone": {
+          "pixels": 1856345,
+          "pixel_fraction": 0.01513062,
+          "per_image_fraction": {
+            "min": 0.00943,
+            "mean": 0.01513,
+            "median": 0.0159,
+            "p90": 0.01712,
+            "max": 0.01885
+          }
+        }
+      },
+      "obstacles_per_layout": {
+        "min": 3.0,
+        "mean": 4.49333,
+        "median": 5.0,
+        "p90": 6.0,
+        "max": 6.0
+      },
+      "obstacle_world_area_fraction": {
+        "min": 0.0167,
+        "mean": 0.0645,
+        "median": 0.06211,
+        "p90": 0.0968,
+        "max": 0.13625
+      },
+      "start_to_goal_distance_cm": {
+        "min": 70.21396,
+        "mean": 123.7295,
+        "median": 112.90039,
+        "p90": 184.22884,
+        "max": 229.9239
+      },
+      "absolute_camera_yaw_degrees": {
+        "min": 0.00082,
+        "mean": 1.49696,
+        "median": 1.48442,
+        "p90": 2.73438,
+        "max": 2.9979
+      },
+      "absolute_camera_tilt": {
+        "min": 0.0,
+        "mean": 0.02218,
+        "median": 0.02215,
+        "p90": 0.04047,
+        "max": 0.04495
+      },
+      "expert": {
+        "status": {
+          "success": 149,
+          "no_path": 1
+        },
+        "success_rate": 0.993333,
+        "transitions": 5699,
+        "transitions_per_success": {
+          "min": 17.0,
+          "mean": 38.24832,
+          "median": 35.0,
+          "p90": 58.0,
+          "max": 80.0
+        },
+        "path_length_cm_per_success": {
+          "min": 70.214,
+          "mean": 136.53478,
+          "median": 119.1518,
+          "p90": 209.31648,
+          "max": 334.6659
+        },
+        "duration_seconds_per_success": {
+          "min": 2.34197,
+          "mean": 5.76633,
+          "median": 5.20393,
+          "p90": 8.57746,
+          "max": 12.58538
+        },
+        "transition_dt_seconds": {
+          "min": 0.0061,
+          "mean": 0.15076,
+          "median": 0.1547,
+          "p90": 0.1593,
+          "max": 0.16
+        },
+        "action_counts": {
+          "forward": 3662,
+          "pivot_left": 997,
+          "pivot_right": 891,
+          "stop": 149
+        },
+        "action_seconds": {
+          "forward": 565.1023,
+          "pivot_left": 142.615,
+          "pivot_right": 127.62553,
+          "stop": 23.84
+        }
+      }
+    },
+    "test": {
+      "layouts": 150,
+      "images": 1800,
+      "images_per_layout": 12,
+      "class_pixels": {
+        "background": {
+          "pixels": 113548940,
+          "pixel_fraction": 0.92550975,
+          "per_image_fraction": {
+            "min": 0.87589,
+            "mean": 0.92551,
+            "median": 0.92595,
+            "p90": 0.94691,
+            "max": 0.96307
+          }
+        },
+        "car": {
+          "pixels": 681803,
+          "pixel_fraction": 0.00555721,
+          "per_image_fraction": {
+            "min": 0.00467,
+            "mean": 0.00556,
+            "median": 0.00555,
+            "p90": 0.00593,
+            "max": 0.00648
+          }
+        },
+        "obstacle": {
+          "pixels": 6599613,
+          "pixel_fraction": 0.05379184,
+          "per_image_fraction": {
+            "min": 0.01875,
+            "mean": 0.05379,
+            "median": 0.05329,
+            "p90": 0.07615,
+            "max": 0.10007
+          }
+        },
+        "parking_zone": {
+          "pixels": 1857644,
+          "pixel_fraction": 0.0151412,
+          "per_image_fraction": {
+            "min": 0.00936,
+            "mean": 0.01514,
+            "median": 0.01589,
+            "p90": 0.01724,
+            "max": 0.01887
+          }
+        }
+      },
+      "obstacles_per_layout": {
+        "min": 3.0,
+        "mean": 4.56,
+        "median": 5.0,
+        "p90": 6.0,
+        "max": 6.0
+      },
+      "obstacle_world_area_fraction": {
+        "min": 0.02393,
+        "mean": 0.06303,
+        "median": 0.06273,
+        "p90": 0.09027,
+        "max": 0.11067
+      },
+      "start_to_goal_distance_cm": {
+        "min": 70.77429,
+        "mean": 125.02085,
+        "median": 117.68952,
+        "p90": 181.10759,
+        "max": 226.75317
+      },
+      "absolute_camera_yaw_degrees": {
+        "min": 0.00208,
+        "mean": 1.46717,
+        "median": 1.42857,
+        "p90": 2.70342,
+        "max": 2.99965
+      },
+      "absolute_camera_tilt": {
+        "min": 1e-05,
+        "mean": 0.02251,
+        "median": 0.02254,
+        "p90": 0.04024,
+        "max": 0.04496
+      },
+      "expert": {
+        "status": {
+          "success": 145,
+          "no_path": 5
+        },
+        "success_rate": 0.966667,
+        "transitions": 5393,
+        "transitions_per_success": {
+          "min": 17.0,
+          "mean": 37.1931,
+          "median": 34.0,
+          "p90": 56.0,
+          "max": 73.0
+        },
+        "path_length_cm_per_success": {
+          "min": 70.7743,
+          "mean": 132.7491,
+          "median": 121.1487,
+          "p90": 198.21354,
+          "max": 324.1287
+        },
+        "duration_seconds_per_success": {
+          "min": 2.65816,
+          "mean": 5.61152,
+          "median": 5.13166,
+          "p90": 8.39747,
+          "max": 11.42315
+        },
+        "transition_dt_seconds": {
+          "min": 0.00019,
+          "mean": 0.15088,
+          "median": 0.15497,
+          "p90": 0.15934,
+          "max": 0.16
+        },
+        "action_counts": {
+          "forward": 3458,
+          "pivot_left": 947,
+          "pivot_right": 843,
+          "stop": 145
+        },
+        "action_seconds": {
+          "forward": 534.68388,
+          "pivot_left": 134.85128,
+          "pivot_right": 120.93549,
+          "stop": 23.2
+        }
+      }
+    },
+    "ood": {
+      "layouts": 250,
+      "images": 3000,
+      "images_per_layout": 12,
+      "class_pixels": {
+        "background": {
+          "pixels": 182844098,
+          "pixel_fraction": 0.89419062,
+          "per_image_fraction": {
+            "min": 0.8238,
+            "mean": 0.89419,
+            "median": 0.8944,
+            "p90": 0.92188,
+            "max": 0.9446
+          }
+        },
+        "car": {
+          "pixels": 964992,
+          "pixel_fraction": 0.00471925,
+          "per_image_fraction": {
+            "min": 0.00324,
+            "mean": 0.00472,
+            "median": 0.00467,
+            "p90": 0.00538,
+            "max": 0.00698
+          }
+        },
+        "obstacle": {
+          "pixels": 18017849,
+          "pixel_fraction": 0.08811546,
+          "per_image_fraction": {
+            "min": 0.04217,
+            "mean": 0.08812,
+            "median": 0.08781,
+            "p90": 0.11397,
+            "max": 0.15754
+          }
+        },
+        "parking_zone": {
+          "pixels": 2653061,
+          "pixel_fraction": 0.01297467,
+          "per_image_fraction": {
+            "min": 0.00662,
+            "mean": 0.01297,
+            "median": 0.01323,
+            "p90": 0.0154,
+            "max": 0.01912
+          }
+        }
+      },
+      "obstacles_per_layout": {
+        "min": 7.0,
+        "mean": 9.12,
+        "median": 9.0,
+        "p90": 11.0,
+        "max": 11.0
+      },
+      "obstacle_world_area_fraction": {
+        "min": 0.06382,
+        "mean": 0.12238,
+        "median": 0.12166,
+        "p90": 0.15721,
+        "max": 0.20208
+      },
+      "start_to_goal_distance_cm": {
+        "min": 70.0,
+        "mean": 119.7243,
+        "median": 112.57397,
+        "p90": 171.81393,
+        "max": 233.15446
+      },
+      "absolute_camera_yaw_degrees": {
+        "min": 0.00114,
+        "mean": 3.50287,
+        "median": 3.43976,
+        "p90": 6.35733,
+        "max": 6.9995
+      },
+      "absolute_camera_tilt": {
+        "min": 3e-05,
+        "mean": 0.06461,
+        "median": 0.06394,
+        "p90": 0.11656,
+        "max": 0.1299
+      },
+      "expert": {
+        "status": {
+          "success": 202,
+          "no_path": 48
+        },
+        "success_rate": 0.808,
+        "transitions": 7845,
+        "transitions_per_success": {
+          "min": 20.0,
+          "mean": 38.83663,
+          "median": 35.0,
+          "p90": 59.9,
+          "max": 98.0
+        },
+        "path_length_cm_per_success": {
+          "min": 70.0,
+          "mean": 132.1462,
+          "median": 116.7762,
+          "p90": 212.56126,
+          "max": 354.355
+        },
+        "duration_seconds_per_success": {
+          "min": 2.87971,
+          "mean": 5.79475,
+          "median": 5.10272,
+          "p90": 8.87552,
+          "max": 14.91148
+        },
+        "transition_dt_seconds": {
+          "min": 0.01046,
+          "mean": 0.14921,
+          "median": 0.15256,
+          "p90": 0.15853,
+          "max": 0.16
+        },
+        "action_counts": {
+          "forward": 4851,
+          "pivot_left": 1408,
+          "pivot_right": 1384,
+          "stop": 202
+        },
+        "action_seconds": {
+          "forward": 741.487,
+          "pivot_left": 199.8613,
+          "pivot_right": 196.87182,
+          "stop": 32.32
+        }
+      }
+    }
+  },
+  "integrity": {
+    "layout_ids_unique": 1250,
+    "geometry_fingerprints_unique": 1250,
+    "sample_ids_unique": 15000,
+    "rgb_hashes_unique": 15000,
+    "all_archive_checksums_match": true,
+    "all_groups_match_manifest": true,
+    "cross_split_exact_geometry_overlap": 0,
+    "cross_split_exact_rgb_overlap": 0
+  }
+}
