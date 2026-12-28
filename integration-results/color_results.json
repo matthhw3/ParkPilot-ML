@@ -1,0 +1,476 @@
+{
+  "selection_seed": 8271,
+  "requested_count_per_split": 10,
+  "policy": "navigation_policy.json.gz",
+  "vision": null,
+  "segmentation": "color",
+  "notes": [
+    "Same sampled layouts and checkpoints in both modes; no tuning on these held-out layouts.",
+    "Camera mode uses known fixed calibration, predicted segmentation and brightness-based front-marker disambiguation.",
+    "Camera mode stops using estimated geometry or policy stop; privileged mode uses actual geometry to terminate at parking. Both measure real simulator outcome.",
+    "Per trial camera seed held fixed across all frames; OOD uses shifted rendering. Pilot sample is small and not indicative of real-world generalization."
+  ],
+  "splits": {
+    "test": {
+      "trials": 10,
+      "privileged": {
+        "success": 7,
+        "premature_stop": 1,
+        "timeout": 2
+      },
+      "camera": {
+        "timeout": 2,
+        "premature_stop": 2,
+        "success": 4,
+        "collision": 2
+      },
+      "rows": [
+        {
+          "layout_id": "test-00143",
+          "camera_seed": 2559861910,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 108.04004162549973,
+            "duration_s": 6.336626279950142
+          },
+          "camera": {
+            "status": "timeout",
+            "distance_cm": 0.0,
+            "duration_s": 32.132992923259735
+          },
+          "camera_detail": null,
+          "camera_compute_s": 3.3805517010000585
+        },
+        {
+          "layout_id": "test-00148",
+          "camera_seed": 3696374450,
+          "expert_status": "success",
+          "privileged": {
+            "status": "premature_stop",
+            "distance_cm": 144.9057621359825,
+            "duration_s": 6.955953910946846
+          },
+          "camera": {
+            "status": "premature_stop",
+            "distance_cm": 142.62385994195944,
+            "duration_s": 8.321848112940788
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.4803029169999036
+        },
+        {
+          "layout_id": "test-00027",
+          "camera_seed": 3557781505,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 69.9587557911873,
+            "duration_s": 3.8187351858615877
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 78.57057738304138,
+            "duration_s": 5.948666293025017
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.3020798620000278
+        },
+        {
+          "layout_id": "test-00110",
+          "camera_seed": 2950435520,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 95.95475667715073,
+            "duration_s": 3.8086421525478364
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 101.47885841131207,
+            "duration_s": 4.114549353718758
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.316545753000014
+        },
+        {
+          "layout_id": "test-00121",
+          "camera_seed": 453194461,
+          "expert_status": "no_path",
+          "privileged": {
+            "status": "timeout",
+            "distance_cm": 0.0,
+            "duration_s": 32.00275321304798
+          },
+          "camera": {
+            "status": "collision",
+            "distance_cm": 12.251848748752057,
+            "duration_s": 1.7685229778289795
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.1522554250000212
+        },
+        {
+          "layout_id": "test-00088",
+          "camera_seed": 1454585173,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 101.75481265783309,
+            "duration_s": 4.584736872315407
+          },
+          "camera": {
+            "status": "premature_stop",
+            "distance_cm": 102.65909850597383,
+            "duration_s": 4.5370260214805604
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.3036986209999668
+        },
+        {
+          "layout_id": "test-00065",
+          "camera_seed": 979886838,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 145.8860430121422,
+            "duration_s": 7.199478480815888
+          },
+          "camera": {
+            "status": "timeout",
+            "distance_cm": 0.0,
+            "duration_s": 32.06821611523628
+          },
+          "camera_detail": null,
+          "camera_compute_s": 1.8934367009999278
+        },
+        {
+          "layout_id": "test-00008",
+          "camera_seed": 1011275964,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 82.1017248630524,
+            "duration_s": 4.138629246354103
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 81.9073097705841,
+            "duration_s": 5.568008888363838
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.32669914600000993
+        },
+        {
+          "layout_id": "test-00112",
+          "camera_seed": 3351366015,
+          "expert_status": "success",
+          "privileged": {
+            "status": "timeout",
+            "distance_cm": 98.16014832258226,
+            "duration_s": 32.06286312639713
+          },
+          "camera": {
+            "status": "collision",
+            "distance_cm": 69.38707254330302,
+            "duration_s": 9.730263501405716
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.7092547860000877
+        },
+        {
+          "layout_id": "test-00035",
+          "camera_seed": 3105590217,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 171.15608203411097,
+            "duration_s": 6.43954887598753
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 169.68256223201766,
+            "duration_s": 6.226473603248596
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.34054871999990155
+        }
+      ]
+    },
+    "ood": {
+      "trials": 10,
+      "privileged": {
+        "success": 6,
+        "timeout": 4
+      },
+      "camera": {
+        "success": 4,
+        "timeout": 2,
+        "collision": 2,
+        "premature_stop": 1,
+        "perception_failure": 1
+      },
+      "rows": [
+        {
+          "layout_id": "ood-00042",
+          "camera_seed": 2022733219,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 145.43864035606384,
+            "duration_s": 5.31773543715477
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 151.9986761212345,
+            "duration_s": 7.168510857820511
+          },
+          "camera_detail": null,
+          "camera_compute_s": 1.496109682999986
+        },
+        {
+          "layout_id": "ood-00136",
+          "camera_seed": 1408566048,
+          "expert_status": "success",
+          "privileged": {
+            "status": "timeout",
+            "distance_cm": 0.0,
+            "duration_s": 32.07851456105709
+          },
+          "camera": {
+            "status": "timeout",
+            "distance_cm": 5.555952429771427,
+            "duration_s": 32.13953256607056
+          },
+          "camera_detail": null,
+          "camera_compute_s": 4.583783189999963
+        },
+        {
+          "layout_id": "ood-00241",
+          "camera_seed": 677267958,
+          "expert_status": "success",
+          "privileged": {
+            "status": "timeout",
+            "distance_cm": 5.323857665061947,
+            "duration_s": 32.02369067072868
+          },
+          "camera": {
+            "status": "collision",
+            "distance_cm": 8.11310452222817,
+            "duration_s": 1.4633982479572296
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.1825300640000478
+        },
+        {
+          "layout_id": "ood-00064",
+          "camera_seed": 33630153,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 93.21079730987552,
+            "duration_s": 4.529076684117317
+          },
+          "camera": {
+            "status": "premature_stop",
+            "distance_cm": 98.47749012708667,
+            "duration_s": 5.49567675948143
+          },
+          "camera_detail": null,
+          "camera_compute_s": 1.1342138300000215
+        },
+        {
+          "layout_id": "ood-00181",
+          "camera_seed": 3977597032,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 76.49289697408676,
+            "duration_s": 3.57207654774189
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 73.8077938556671,
+            "duration_s": 3.4249829089641572
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.4478104390000226
+        },
+        {
+          "layout_id": "ood-00046",
+          "camera_seed": 3570422161,
+          "expert_status": "success",
+          "privileged": {
+            "status": "timeout",
+            "distance_cm": 10.589896023273404,
+            "duration_s": 32.10530087351799
+          },
+          "camera": {
+            "status": "collision",
+            "distance_cm": 5.194694663797114,
+            "duration_s": 0.6088188141584396
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.06995253100001264
+        },
+        {
+          "layout_id": "ood-00041",
+          "camera_seed": 880344276,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 116.04462665319446,
+            "duration_s": 5.379240874052048
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 111.06218683719626,
+            "duration_s": 5.845685768723488
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.47783529699995597
+        },
+        {
+          "layout_id": "ood-00227",
+          "camera_seed": 555318858,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 193.87382054328916,
+            "duration_s": 8.714154351353645
+          },
+          "camera": {
+            "status": "perception_failure",
+            "distance_cm": 0,
+            "duration_s": 0
+          },
+          "camera_detail": "Could not resolve car orientation from camera marker",
+          "camera_compute_s": 0.018827290999979596
+        },
+        {
+          "layout_id": "ood-00090",
+          "camera_seed": 1913318147,
+          "expert_status": "success",
+          "privileged": {
+            "status": "timeout",
+            "distance_cm": 0.0,
+            "duration_s": 32.06195215880871
+          },
+          "camera": {
+            "status": "timeout",
+            "distance_cm": 0.0,
+            "duration_s": 32.04358625411987
+          },
+          "camera_detail": null,
+          "camera_compute_s": 4.855310320000058
+        },
+        {
+          "layout_id": "ood-00152",
+          "camera_seed": 4048118828,
+          "expert_status": "success",
+          "privileged": {
+            "status": "success",
+            "distance_cm": 106.733691573143,
+            "duration_s": 5.641891125440598
+          },
+          "camera": {
+            "status": "success",
+            "distance_cm": 112.00554174184795,
+            "duration_s": 6.546649921536446
+          },
+          "camera_detail": null,
+          "camera_compute_s": 0.7651698839999881
+        }
+      ]
+    }
+  },
+  "policy_sha256": "413c8250f0006d9efd4b7ce9c6d87de8d179af14f0e3aeabeb981b98f6fb8997",
+  "vision_sha256": null,
+  "dataset_manifest": {
+    "version": "parkpilot-ml-v1",
+    "seed": 78103,
+    "frames_per_layout": 12,
+    "image_width": 320,
+    "image_height": 213,
+    "audit_every": 12,
+    "classes": {
+      "0": "background",
+      "1": "car",
+      "2": "obstacle",
+      "3": "parking_zone"
+    },
+    "transition_columns": [
+      "x_cm",
+      "y_cm",
+      "heading_deg",
+      "left_cm_s",
+      "right_cm_s",
+      "dt_s",
+      "next_x_cm",
+      "next_y_cm",
+      "next_heading_deg"
+    ],
+    "world": {
+      "width_cm": 300,
+      "height_cm": 200,
+      "car_length_cm": 24,
+      "car_width_cm": 16,
+      "track_cm": 13,
+      "parking_tolerance_deg": 8
+    },
+    "splits": {
+      "train": {
+        "layouts": 700,
+        "images": 8400,
+        "transitions": 25634,
+        "planner_status": {
+          "success": 683,
+          "no_path": 17
+        },
+        "independent_collision_audits": 59,
+        "archive": "ParkPilot-train.zip",
+        "archive_bytes": 104310734,
+        "sha256": "e53fcc0284408b269be7a97373cd91549fb83b8169a60e10bfd9a79485892270"
+      },
+      "val": {
+        "layouts": 150,
+        "images": 1800,
+        "transitions": 5699,
+        "planner_status": {
+          "success": 149,
+          "no_path": 1
+        },
+        "independent_collision_audits": 13,
+        "archive": "ParkPilot-val.zip",
+        "archive_bytes": 22401922,
+        "sha256": "52cce1705d2ad7dbd63de6344c5d793b65d6ceedb7ec3cba466b2497ca8b525e"
+      },
+      "test": {
+        "layouts": 150,
+        "images": 1800,
+        "transitions": 5393,
+        "planner_status": {
+          "success": 145,
+          "no_path": 5
+        },
+        "independent_collision_audits": 13,
+        "archive": "ParkPilot-test.zip",
+        "archive_bytes": 22391128,
+        "sha256": "36ddb18734f14ec4e0ae02663cbde2c7d5d1e359968c227bf34373868cfec3f9"
+      },
+      "ood": {
+        "layouts": 250,
+        "images": 3000,
+        "transitions": 7845,
+        "planner_status": {
+          "success": 202,
+          "no_path": 48
+        },
+        "independent_collision_audits": 17,
+        "archive": "ParkPilot-ood.zip",
+        "archive_bytes": 49211367,
+        "sha256": "be330b231e92bda0800446813fbfaf0b37a894b528d71efb51e1d698d68e2b0f"
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParkPilot · Simulation Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1118;--panel:#151e29;--line:#273546;--fg:#e5eef7;--muted:#9baec1;--accent:#5fc8ac;--orange:#f4975a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1400px;margin:auto;padding:27px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}h1{font-size:27px;letter-spacing:-1px;margin:0}h1 span{color:var(--accent)}p{margin:4px 0;color:var(--muted)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-weight:700}
+.badge{border:1px solid var(--line);padding:6px 12px;border-radius:30px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.scene{display:flex;flex-direction:column;gap:12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row.spread{justify-content:space-between}button,input,select{font:inherit}button{color:var(--fg);background:#202c3a;border:1px solid #36485b;padding:8px 13px;border-radius:7px;cursor:pointer;font-weight:600}button:hover{border-color:var(--accent)}button.active{background:#24463e;color:#a9ffdf;border-color:#5fc8ac}button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}button.go{color:#10231f;background:var(--accent);border-color:var(--accent);min-width:96px}canvas{display:block;width:min(100%,calc(65vh * 1.5));margin:0 auto;height:auto;aspect-ratio:3/2;background:#101923;border:1px solid #334455;border-radius:8px;touch-action:none;cursor:crosshair}.caption{font-size:12px;color:var(--muted);min-height:20px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.mono{font-family:ui-monospace,SFMono-Regular,monospace}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}input[type=range]{width:100%;accent-color:var(--accent)}select,input[type=number]{width:100%;background:#101923;border:1px solid var(--line);border-radius:7px;padding:9px;color:var(--fg)}.control{margin-top:17px}.divider{border:0;border-top:1px solid var(--line);margin:18px 0}h2{font-size:15px;margin:0 0 10px}h3{font-size:13px;margin:0 0 8px}.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat div{border:1px solid var(--line);background:#101923;border-radius:7px;padding:9px}.stat strong{font-size:20px;display:block;letter-spacing:-.5px}.stat span{font-size:11px;color:var(--muted)}#status{font-size:18px;color:var(--accent);font-weight:700;margin:4px 0}.error{color:#ff9b93!important}.warning{color:#e9c179!important}.views{display:none;grid-template-columns:1fr 1fr;gap:12px}.views img{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}.check{display:flex;gap:8px;align-items:center}.check label{margin:0}.tiny{font-size:11px}.metrics-detail{font-size:12px;color:var(--muted);margin-top:10px}#mode-note{min-height:72px;font-size:12px}#angle-box{display:none}.footer{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){main{padding:12px}.grid{grid-template-columns:1fr}canvas{width:100%}.badge{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">Applied ML · experiment bench</div><h1>Park<span>Pilot</span> / Simulation Lab</h1><p>Design an unseen layout, choose a controller, and test autonomous parking.</p></div><span class="badge">LOCAL SIMULATION &nbsp;·&nbsp; cm / s / °</span></header>
+<div class="grid">
+<section class="card scene">
+<div class="row spread"><div class="row" id="tools">
+<button data-tool="obstacle" class="active">＋ Obstacle</button><button data-tool="car">Car</button><button data-tool="target">Parking zone</button><button data-tool="erase">Erase</button>
+</div><div class="row"><button id="example">Example</button><button id="clear">Clear obstacles</button></div></div>
+<div id="angle-box"><label for="edit-angle">Placement heading <b id="edit-value">0°</b></label><input type="range" id="edit-angle" min="0" max="359" value="0"></div>
+<canvas id="world" width="900" height="600" aria-label="Interactive parking scene. Drag rectangles to add obstacles; click to reposition car or target."></canvas>
+<div class="row spread"><div class="legend"><span><i class="dot" style="background:#f4975a"></i>Car</span><span><i class="dot" style="background:#3b9aeb"></i>Parking zone</span><span><i class="dot" style="background:#78899c"></i>Obstacles</span><span><i class="dot" style="background:#5fc8ac"></i>Driven trace</span></div><span class="caption mono" id="coords">— cm</span></div>
+<div class="caption" id="hint">Drag on the canvas to create a rectangular obstacle.</div>
+<div class="views" id="views"><div><h3>Camera at start</h3><img id="camera" alt="Synthetic camera frame"></div><div><h3>Predicted segmentation at start</h3><img id="mask" alt="Predicted semantic mask"></div></div>
+</section>
+<aside class="card">
+<h2>Controller</h2><select id="mode"><option value="expert">A* expert · ground truth</option><option value="policy">Behavior cloning · ground truth</option><option value="color">Color CV + behavior cloning</option><option value="vision">U-Net + behavior cloning</option></select>
+<p id="mode-note">Classical clearance-aware grid planning with differential-drive motion. Uses exact geometry.</p>
+<div id="vision-controls" style="display:none"><label for="camera-seed">Camera seed</label><input type="number" id="camera-seed" min="0" max="4294967295" value="72"><div class="check"><input type="checkbox" id="shifted"><label for="shifted">Shifted camera domain</label></div></div>
+<div class="control row spread"><button id="go" class="go">▶ Go</button><button id="reset">↺ Reset car</button></div>
+<div class="control"><label for="speed">Playback speed <b id="speed-value">3×</b></label><input type="range" id="speed" min="1" max="6" value="3"></div>
+<hr class="divider">
+<div class="eyebrow">Trial outcome</div><div id="status" aria-live="polite">Ready</div><p id="detail" class="caption">Place objects, then press Go.</p>
+<div class="stat" aria-label="Metrics">
+<div><strong id="duration">—</strong><span>Sim time (s)</span></div><div><strong id="distance">—</strong><span>Travel (cm)</span></div><div><strong id="steps">—</strong><span>Control steps</span></div><div><strong id="goal-distance">—</strong><span>Final offset (cm)</span></div>
+</div><div class="metrics-detail" id="extra"></div>
+<hr class="divider"><h2>Run history</h2><div class="caption tiny">Compare outcomes on your current layout. Changes to the scene clear this history.</div><div id="history"></div>
+</aside>
+</div><div class="footer">The overhead scene shows actual simulator geometry. In camera modes the controller only consumes geometry reconstructed from camera predictions; collisions and parking metrics use the actual world. Results are simulated, not evidence of real-world safety.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('world'), ctx=canvas.getContext('2d');
+const hints={obstacle:'Drag on the canvas to create a rectangular obstacle.',car:'Click to place the car. Use the heading slider to rotate it.',target:'Click to place the parking zone. Use the heading slider to rotate it.',erase:'Click an obstacle to remove it.'};
+const notes={expert:'Classical clearance-aware grid planning with differential-drive motion. Uses exact geometry.',policy:'Neural policy learned from expert wheel commands. Observes exact pose, obstacles and destination. No expert replanning at inference.',color:'Traditional color thresholds + camera geometry reconstruction + learned navigation. Baseline perception uses no neural network.',vision:'Learned segmentation + camera geometry reconstruction + learned navigation. True geometry is only used to simulate motion and measure outcomes.'};
+const statuses={success:'Parked successfully',collision:'Collision detected',timeout:'Time limit reached',premature_stop:'Stopped outside target',no_path:'No route found',clearance_rejected:'Planner rejected clearance',perception_failure:'Perception failed'};
+let config=null,scene=null,car=null,trace=[],tool='obstacle',drag=null,busy=false,token=0,history=[];
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function px(x){return x*canvas.width/config.room[0];}
+function py(y){return canvas.height-y*canvas.height/config.room[1];}
+function worldPos(event){const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(config.room[0],(event.clientX-r.left)/r.width*config.room[0])),Math.max(0,Math.min(config.room[1],(r.bottom-event.clientY)/r.height*config.room[1]))];}
+function round(x){return Math.round(x*10)/10;}
+function rectangle(pos,length,width,fill,stroke,dash=[]){ctx.save();ctx.translate(px(pos[0]),py(pos[1]));ctx.rotate(-pos[2]*Math.PI/180);ctx.beginPath();ctx.rect(-px(length)/2,-px(width)/2,px(length),px(width));ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.stroke();ctx.restore();}
+function block(r,fill='#647487',stroke='#a0afbd'){ctx.fillStyle=fill;ctx.fillRect(px(r[0]),py(r[3]),px(r[2]-r[0]),px(r[3]-r[1]));ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.strokeRect(px(r[0]),py(r[3]),px(r[2]-r[0]),px(r[3]-r[1]));}
+function draw(){if(!scene)return;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#21303e';ctx.lineWidth=1;for(let i=0;i<=config.room[0];i+=10){ctx.beginPath();ctx.moveTo(px(i),0);ctx.lineTo(px(i),canvas.height);ctx.stroke();}for(let i=0;i<=config.room[1];i+=10){ctx.beginPath();ctx.moveTo(0,py(i));ctx.lineTo(canvas.width,py(i));ctx.stroke();}
+rectangle(scene.target,...config.zone,'#254a6b','#3b9aeb',[8,5]);ctx.save();ctx.translate(px(scene.target[0]),py(scene.target[1]));ctx.rotate(-scene.target[2]*Math.PI/180);ctx.strokeStyle='#75bafa';ctx.beginPath();ctx.moveTo(-px(config.zone[0]*.35),0);ctx.lineTo(px(config.zone[0]*.35),0);ctx.stroke();ctx.restore();
+scene.obstacles.forEach(r=>block(r));if(trace.length>1){ctx.strokeStyle='#5fc8ac';ctx.lineWidth=3;ctx.beginPath();trace.forEach((p,i)=>i?ctx.lineTo(px(p[0]),py(p[1])):ctx.moveTo(px(p[0]),py(p[1])));ctx.stroke();}
+if(trace.length)rectangle(scene.start,...config.car,'#f4975a18','#ad6c54',[5,5]);rectangle(car,...config.car,'#f4975a','#ffbc89');
+ctx.save();ctx.translate(px(car[0]),py(car[1]));ctx.rotate(-car[2]*Math.PI/180);ctx.fillStyle='#eff9f5';ctx.beginPath();ctx.moveTo(px(config.car[0]*.39),0);ctx.lineTo(px(config.car[0]*.08),-px(config.car[1]*.24));ctx.lineTo(px(config.car[0]*.08),px(config.car[1]*.24));ctx.fill();ctx.restore();if(drag)block(rectFor(drag.start,drag.end),'#9baec144','#b9cada');
+}
+function rectFor(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])].map(round);}
+function resetOutcome(){trace=[];car=clone(scene.start);$('views').style.display='none';$('status').textContent='Ready';$('status').className='';$('detail').textContent='Place objects, then press Go.';for(const id of ['duration','distance','steps','goal-distance'])$(id).textContent='—';$('extra').textContent='';draw();}
+function edit(){history=[];renderHistory();resetOutcome();}
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));$('hint').textContent=hints[t];$('angle-box').style.display=(t==='car'||t==='target')?'block':'none';if(t==='car'||t==='target'){$('edit-angle').value=Math.round(scene[t==='car'?'start':'target'][2])%360;$('edit-value').textContent=$('edit-angle').value+'°';}}
+function setBusy(flag){busy=flag;for(const id of ['go','mode','example','clear','edit-angle','camera-seed','shifted'])$(id).disabled=flag;document.querySelectorAll('[data-tool]').forEach(button=>button.disabled=flag);$('go').textContent=flag?'Running…':'▶ Go';}
+function showError(txt){$('status').textContent='Cannot run';$('status').className='error';$('detail').textContent=txt;}
+function renderHistory(){const holder=$('history');holder.replaceChildren();history.slice(-5).reverse().forEach(h=>{const p=document.createElement('p');p.className='caption';p.textContent=h;holder.append(p);});}
+function showResult(result,mode){const s=result.status;$('status').textContent=statuses[s]||s;$('status').className=s==='success'?'':s==='collision'?'error':'warning';$('duration').textContent=result.duration_s.toFixed(1);$('distance').textContent=result.distance_cm.toFixed(1);$('steps').textContent=result.transitions.length;$('goal-distance').textContent=result.final_distance_cm.toFixed(1);$('detail').textContent=result.detail||('Vehicle '+(result.inside_zone?'inside':'outside')+' the parking zone.');$('extra').textContent='Heading error: '+result.final_heading_error_deg.toFixed(1)+'°'+(result.expanded!==undefined?' · A* expanded '+result.expanded+' cells':'');history.push(mode.toUpperCase()+' · '+(statuses[s]||s)+' · '+result.distance_cm.toFixed(1)+' cm');renderHistory();}
+function animate(result,current,mode){let rows=result.transitions,total=result.duration_s,time=0,i=0,last=null,elapsed=0;trace=[clone(scene.start)];car=clone(scene.start);if(!rows.length){showResult(result,mode);setBusy(false);draw();return;}
+function frame(now){if(token!==current)return;if(last!==null)time+=Math.min(0.1,(now-last)/1000)*Number($('speed').value);last=now;while(i<rows.length&&elapsed+rows[i][5]<=time){elapsed+=rows[i][5];trace.push(rows[i].slice(6,9));i++;}if(i>=rows.length){car=trace.at(-1);draw();showResult(result,mode);setBusy(false);return;}const r=rows[i],f=Math.max(0,Math.min(1,(time-elapsed)/r[5]));let angle=((r[8]-r[2]+540)%360)-180;car=[r[0]+(r[6]-r[0])*f,r[1]+(r[7]-r[1])*f,(r[2]+angle*f+360)%360];$('duration').textContent=Math.min(time,total).toFixed(1);$('steps').textContent=i;draw();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);}
+canvas.addEventListener('pointerdown',ev=>{if(busy||!config)return;const p=worldPos(ev);if(tool==='obstacle'){canvas.setPointerCapture(ev.pointerId);drag={start:p,end:p};}else if(tool==='erase'){const i=scene.obstacles.findLastIndex(r=>r[0]<=p[0]&&p[0]<=r[2]&&r[1]<=p[1]&&p[1]<=r[3]);if(i>=0){scene.obstacles.splice(i,1);edit();}}else{scene[tool==='car'?'start':'target']=[...p.map(round),Number($('edit-angle').value)];edit();}draw();});
+canvas.addEventListener('pointermove',ev=>{if(!config)return;const p=worldPos(ev);$('coords').textContent=p.map(x=>x.toFixed(1)).join(', ')+' cm';if(drag){drag.end=p;draw();}});
+canvas.addEventListener('pointerup',ev=>{if(!drag)return;const r=rectFor(drag.start,worldPos(ev));drag=null;if(r[2]-r[0]>=3&&r[3]-r[1]>=3&&scene.obstacles.length<30){scene.obstacles.push(r);edit();}draw();});
+canvas.addEventListener('pointercancel',()=>{drag=null;draw();});
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('edit-angle').oninput=()=>{$('edit-value').textContent=$('edit-angle').value+'°';scene[tool==='car'?'start':'target'][2]=Number($('edit-angle').value);edit();};
+$('speed').oninput=()=>$('speed-value').textContent=$('speed').value+'×';
+$('mode').onchange=()=>{$('mode-note').textContent=notes[$('mode').value];$('vision-controls').style.display=['vision','color'].includes($('mode').value)?'block':'none';resetOutcome();};
+$('example').onclick=()=>{scene=clone(config.default);edit();setTool(tool);};
+$('clear').onclick=()=>{scene.obstacles=[];edit();};
+$('reset').onclick=()=>{token++;drag=null;setBusy(false);resetOutcome();};
+$('go').onclick=async()=>{if(busy)return;const current=++token,mode=$('mode').value;resetOutcome();setBusy(true);$('status').textContent='Simulating';$('detail').textContent='Computing the complete closed-loop trial…';try{
+const resp=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...scene,mode,camera_seed:Number($('camera-seed').value),shifted:$('shifted').checked})});
+const result=await resp.json();if(current!==token)return;if(!resp.ok)throw Error(result.error||'Simulation failed');if(result.camera&&result.mask){$('camera').src=result.camera;$('mask').src=result.mask;$('views').style.display='grid';} $('detail').textContent='Replaying simulated wheel commands.';animate(result,current,mode);
+}catch(e){if(current!==token)return;showError(e.message);setBusy(false);}};
+(async()=>{try{const r=await fetch('/config');config=await r.json();scene=clone(config.default);for(const opt of $('mode').options){if(!config.available[opt.value]){opt.disabled=true;opt.textContent+=' (checkpoint needed)';}}resetOutcome();setTool('obstacle');}catch(e){showError('Could not load simulator: '+e.message);$('go').disabled=true;}})();
+</script>
+</body>
+</html>
