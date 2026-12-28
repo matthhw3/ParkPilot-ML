@@ -1,0 +1,62 @@
+{
+  "test": {
+    "episodes": 150,
+    "learned_counts": {
+      "success": 109,
+      "collision": 8,
+      "timeout": 26,
+      "premature_stop": 7
+    },
+    "learned_rates": {
+      "collision": 0.05333333333333334,
+      "premature_stop": 0.04666666666666667,
+      "success": 0.7266666666666667,
+      "timeout": 0.17333333333333334
+    },
+    "expert_counts": {
+      "success": 144,
+      "no_path": 6
+    },
+    "expert_rates": {
+      "no_path": 0.04,
+      "success": 0.96
+    },
+    "learned_success_given_expert_success": 0.7569444444444444,
+    "both_success_count": 109,
+    "mean_expert_over_learned_path_ratio_both_success": 0.9612626988412247,
+    "mean_learned_distance_cm_both_success": 128.93691639123708,
+    "mean_expert_distance_cm_both_success": 122.59591559633027,
+    "mean_learned_duration_s_both_success": 6.039798109788413,
+    "mean_expert_duration_s_both_success": 5.167867853590761
+  },
+  "ood": {
+    "episodes": 250,
+    "learned_counts": {
+      "timeout": 114,
+      "success": 115,
+      "collision": 14,
+      "premature_stop": 7
+    },
+    "learned_rates": {
+      "collision": 0.056,
+      "premature_stop": 0.028,
+      "success": 0.46,
+      "timeout": 0.456
+    },
+    "expert_counts": {
+      "success": 192,
+      "no_path": 58
+    },
+    "expert_rates": {
+      "no_path": 0.232,
+      "success": 0.768
+    },
+    "learned_success_given_expert_success": 0.5885416666666666,
+    "both_success_count": 113,
+    "mean_expert_over_learned_path_ratio_both_success": 0.9721592334348859,
+    "mean_learned_distance_cm_both_success": 121.29368795283072,
+    "mean_expert_distance_cm_both_success": 117.58117345132743,
+    "mean_learned_duration_s_both_success": 6.24923780001634,
+    "mean_expert_duration_s_both_success": 5.110258487030779
+  }
+}

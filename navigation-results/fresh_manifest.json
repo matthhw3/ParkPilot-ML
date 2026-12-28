@@ -1,0 +1,85 @@
+{
+  "version": "parkpilot-ml-v1",
+  "seed": 78104,
+  "frames_per_layout": 1,
+  "image_width": 192,
+  "image_height": 128,
+  "audit_every": 12,
+  "classes": {
+    "0": "background",
+    "1": "car",
+    "2": "obstacle",
+    "3": "parking_zone"
+  },
+  "transition_columns": [
+    "x_cm",
+    "y_cm",
+    "heading_deg",
+    "left_cm_s",
+    "right_cm_s",
+    "dt_s",
+    "next_x_cm",
+    "next_y_cm",
+    "next_heading_deg"
+  ],
+  "world": {
+    "width_cm": 300,
+    "height_cm": 200,
+    "car_length_cm": 24,
+    "car_width_cm": 16,
+    "track_cm": 13,
+    "parking_tolerance_deg": 8
+  },
+  "splits": {
+    "train": {
+      "layouts": 1,
+      "images": 1,
+      "transitions": 29,
+      "planner_status": {
+        "success": 1
+      },
+      "independent_collision_audits": 1,
+      "archive": "ParkPilot-train.zip",
+      "archive_bytes": 7628,
+      "sha256": "905c0a67d0260bb135a13a45a9744307ee4689c31a3415b11c7e68e9f51fda89"
+    },
+    "val": {
+      "layouts": 1,
+      "images": 1,
+      "transitions": 23,
+      "planner_status": {
+        "success": 1
+      },
+      "independent_collision_audits": 1,
+      "archive": "ParkPilot-val.zip",
+      "archive_bytes": 7111,
+      "sha256": "86aca7b5821dc7ca5085c713bb546da624fd2d7d919168ca598bdebde43cdbcd"
+    },
+    "test": {
+      "layouts": 150,
+      "images": 150,
+      "transitions": 5626,
+      "planner_status": {
+        "success": 144,
+        "no_path": 6
+      },
+      "independent_collision_audits": 13,
+      "archive": "ParkPilot-test.zip",
+      "archive_bytes": 1033490,
+      "sha256": "ba9ebaba8bc8c704e76cb90e06f23511f43fe6e9cf1eb05a414313228ba26eb1"
+    },
+    "ood": {
+      "layouts": 250,
+      "images": 250,
+      "transitions": 8067,
+      "planner_status": {
+        "success": 192,
+        "no_path": 58
+      },
+      "independent_collision_audits": 19,
+      "archive": "ParkPilot-ood.zip",
+      "archive_bytes": 2124413,
+      "sha256": "be3a2369ae52d210c977ba134a17fc9ba88929b3ca4f9fe20fed7585638bd40a"
+    }
+  }
+}
