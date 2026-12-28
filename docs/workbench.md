@@ -32,14 +32,18 @@ python evaluate_integration.py --data dataset --segmentation color --out integra
 python evaluate_integration.py --data dataset --segmentation unet --out integration-results/unet_results.json
 ```
 
-The color baseline pilot was run with the corrected navigation checkpoint:
+Both integration pilots were run with the corrected navigation checkpoint. U-Net uses the predetermined 100% randomized-data checkpoint, selected by validation epoch (not test/OOD performance).
 
 | Split | Mode | Parked | Collision | Timeout | Premature stop | Perception failure |
 |---|---|---:|---:|---:|---:|---:|
 | Test | Privileged | 7/10 | 0 | 2 | 1 | 0 |
 | Test | Color CV | 4/10 | 2 | 2 | 2 | 0 |
+| Test | U-Net | 4/10 | 0 | 4 | 2 | 0 |
 | OOD | Privileged | 6/10 | 0 | 4 | 0 | 0 |
 | OOD | Color CV | 4/10 | 2 | 2 | 1 | 1 |
+| OOD | U-Net | 3/10 | 1 | 4 | 2 | 0 |
+
+The improved pixel segmentation does not automatically improve closed-loop parking: on these small samples the learned visual pipeline had fewer collisions than color thresholds but more timeouts and one fewer OOD success. Error in heading, pose and obstacle estimation may accumulate through control; the privileged and perception modes also differ in whether termination is based on true or estimated parking geometry. The sample is too small to rank the perception methods conclusively.
 
 These are preliminary, small-sample comparisons on the original held-out splits, not the subsequent fresh navigation-only holdout; inspect the JSON's per-layout outcomes and do not treat them as a production safety estimate. The comprehensive navigation evaluation uses the full test and OOD splits and should be cited separately.
 
