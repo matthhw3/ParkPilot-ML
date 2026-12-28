@@ -52,6 +52,8 @@ Run the tests:
 python -m unittest -v
 ```
 
+All 22 tests passed on CPU in the first experiment phase. The local HTTP endpoints and JavaScript syntax were verified; direct browser interaction could not be verified in the cloud environment because loopback browser access was unavailable.
+
 ## Interactive workbench
 
 ```sh
@@ -127,6 +129,19 @@ python vision_ml.py --data dataset --out local-vision --epochs 3 --threads 2 --d
 
 The first command measures a fixed color-threshold baseline. The second trains the four randomized data budgets and the full-size clean control; it also evaluates the baseline and model checkpoints. `--only random_100` can restrict a run to one model. On a GPU, pass `--device cuda` and adjust `--batch` if necessary. Run details, metrics, and limitations are in [VISION_EXPERIMENTS.md](VISION_EXPERIMENTS.md). The grouped subsets contain 70/175/350/700 layouts; larger datasets receive more gradient updates under equal epochs, so the pilot is not a compute-matched causal comparison.
 
+**Measured segmentation results** (foreground mean intersection-over-union, single CPU run):
+
+| Model | ID test | OOD |
+| --- | ---: | ---: |
+| Fixed color baseline | 76.05% | 67.38% |
+| Randomized 10% | 66.78% | 58.58% |
+| Randomized 25% | 85.24% | 76.83% |
+| Randomized 50% | 92.40% | 85.08% |
+| Randomized 100% | 92.09% | 85.67% |
+| Clean palette 100% | 50.14% | 48.82% |
+
+Q1: results improve markedly from 10% to 50%, then plateau from 50% to 100%. Only one seed and three equal epochs were tested, so the small differences are not statistically established and the larger dataset also received more optimizer updates. The 50% model had the best validation score; the workbench's 100% checkpoint was predetermined for integration, not selected using test performance. Q2: the randomized full-data model substantially outperformed the matched clean palette control on both test distributions; the control also removes visual object details, so it does not isolate any particular photometric transform. See [full vision results](VISION_EXPERIMENTS.md#results-actual-cpu-run-seed-267-three-epochs).
+
 ### Learned navigation (Q4)
 
 ```sh
@@ -146,6 +161,14 @@ python evaluate_integration.py --data dataset --policy navigation-results/naviga
 ```
 
 This compares the privileged-state controller and a camera-driven controller on the same randomly selected ID/OOD layouts. Ten layouts per split constitute a small diagnostic, not a definitive benchmark. Use the same selection seed when comparing modes, and avoid iterative tuning on held-out examples.
+
+| Controller | ID parked | OOD parked | ID collisions | OOD collisions |
+| --- | ---: | ---: | ---: | ---: |
+| Privileged-state behavior cloning | 7/10 | 6/10 | 0 | 0 |
+| Color CV + behavior cloning | 4/10 | 4/10 | 2 | 2 |
+| U-Net + behavior cloning | 4/10 | 3/10 | 0 | 1 |
+
+The U-Net had fewer collisions than color thresholds, but did not improve parking success in this tiny paired pilot. Better segmentation IoU does not guarantee better sequential control. Because there were only ten layouts per split and camera modes use estimated termination criteria, these results do not establish safety or a definitive ranking. See the [workbench methods and outcomes](docs/workbench.md#paired-integration-pilot) for details.
 
 ## Scope and limitations
 
